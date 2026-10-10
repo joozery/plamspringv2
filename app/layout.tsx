@@ -8,6 +8,7 @@ import TransitionProvider from "./components/TransitionProvider";
 import { connectDB } from "@/lib/mongodb";
 import { SiteSetting } from "@/lib/models";
 import { SITE_URL } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
 
 const GTM_ID = "GTM-NQBJT65K";
 const GA_ID = "G-KCQ9ZW5JLT";
@@ -19,11 +20,12 @@ const montserrat = Montserrat({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: "Palm Springs",
-  description: "Palm Springs — เลือกปาล์มสปริงส์ เพื่อชีวิตที่ดีกว่า",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(SITE_URL),
+    ...(await buildPageMetadata({ path: "/" })),
+  };
+}
 
 export default async function RootLayout({
   children,

@@ -6,11 +6,15 @@ import FooterServer from "../components/FooterServer";
 import { connectDB } from "@/lib/mongodb";
 import { Post } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Blog | Palm Springs",
-  description: "บทความต่างๆ จาก Palm Springs",
-};
+export function generateMetadata() {
+  return buildPageMetadata({
+    title: "Blog",
+    description: "บทความต่างๆ จาก Palm Springs",
+    path: "/blog",
+  });
+}
 
 export default async function BlogPage() {
   await connectDB();
