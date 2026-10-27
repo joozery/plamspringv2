@@ -12,7 +12,7 @@ export default async function AdminContactPage() {
   return (
     <div>
       <AdminHeader title="ข้อมูลติดต่อ" description="รายการข้อมูลติดต่อที่ส่งมาจากเว็บไซต์" />
-      <ContactSubmissionsClient submissions={JSON.parse(JSON.stringify(submissions))} />
+      <ContactSubmissionsClient submissions={JSON.parse(JSON.stringify(submissions.map((s) => ({ ...s, id: String(s._id) }))))} />
     </div>
   );
 }

@@ -8,5 +8,5 @@ export default async function EditMilestonePage({ params }: { params: Promise<{ 
   await connectDB();
   const doc = await Milestone.findById(id).lean();
   if (!doc) notFound();
-  return <MilestoneFormClient initial={JSON.parse(JSON.stringify(doc))} />;
+  return <MilestoneFormClient initial={JSON.parse(JSON.stringify({ ...doc, id: String(doc._id) }))} />;
 }

@@ -8,5 +8,5 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
   await connectDB();
   const doc = await Post.findById(id).lean();
   if (!doc) notFound();
-  return <PostFormClient initial={JSON.parse(JSON.stringify(doc))} />;
+  return <PostFormClient initial={JSON.parse(JSON.stringify({ ...doc, id: String(doc._id) }))} />;
 }

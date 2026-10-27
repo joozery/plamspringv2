@@ -8,5 +8,5 @@ export default async function EditAwardPage({ params }: { params: Promise<{ id: 
   await connectDB();
   const doc = await Award.findById(id).lean();
   if (!doc) notFound();
-  return <AwardFormClient initial={JSON.parse(JSON.stringify(doc))} />;
+  return <AwardFormClient initial={JSON.parse(JSON.stringify({ ...doc, id: String(doc._id) }))} />;
 }

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminProjectsPage() {
   await connectDB();
   const projects = await ProjectPage.find().sort({ sort_order: 1 }).lean();
-  const list = JSON.parse(JSON.stringify(projects));
+  const list = JSON.parse(JSON.stringify(projects.map((p) => ({ ...p, id: String(p._id) }))));
 
   return (
     <div>

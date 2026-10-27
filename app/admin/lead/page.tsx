@@ -12,7 +12,7 @@ export default async function AdminLeadPage() {
   return (
     <div>
       <AdminHeader title="ข้อมูล Lead" description="รายการข้อมูล Lead ที่ส่งมาจากเว็บไซต์" />
-      <LeadSubmissionsClient submissions={JSON.parse(JSON.stringify(submissions))} />
+      <LeadSubmissionsClient submissions={JSON.parse(JSON.stringify(submissions.map((s) => ({ ...s, id: String(s._id) }))))} />
     </div>
   );
 }
