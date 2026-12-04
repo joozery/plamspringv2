@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   await connectDB();
-  const post = await Post.findOne({ slug }).select("title excerpt cover_image_url").lean();
+  const post = await Post.findOne({ slug, is_published: true }).select("title excerpt cover_image_url").lean();
   if (!post) return {};
   return buildPageMetadata({
     title: post.title,

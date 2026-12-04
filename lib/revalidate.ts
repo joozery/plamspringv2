@@ -22,4 +22,10 @@ export const REVALIDATE_PATHS = {
   about: ["/about"],
   ourFamily: ["/our-family"],
   posts: ["/blog", "/about"],
+  // The first hero image is the fallback share image (og:image) on every
+  // public page without one of its own, so a hero change refreshes them all.
+  hero: [
+    "/", "/about", "/blog", "/our-family", "/projects", "/sell-land",
+    "/contact", "/contact/form", "/contact/land", "/contact/lead",
+  ],
 } as const;

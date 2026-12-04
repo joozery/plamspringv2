@@ -67,7 +67,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   await connectDB();
-  const page = await ProjectPage.findOne({ slug }).select("name description hero_image_url").lean();
+  const page = await ProjectPage.findOne({ slug, is_published: true }).select("name description hero_image_url").lean();
   if (!page) return {};
   return buildPageMetadata({
     title: page.name,

@@ -31,9 +31,6 @@ interface PageMetadataInput {
   /** Page-specific share image; falls back to the site hero image. */
   image?: string | null;
   type?: "website" | "article";
-  /** Emit <link rel="canonical">. The root layout turns this off so pages
-   *  that don't call this helper don't inherit a canonical pointing at "/". */
-  canonical?: boolean;
 }
 
 export async function buildPageMetadata({
@@ -42,17 +39,16 @@ export async function buildPageMetadata({
   path,
   image,
   type = "website",
-  canonical = true,
 }: PageMetadataInput): Promise<Metadata> {
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   const desc = (description ?? "").replace(/\s+/g, " ").trim() || DEFAULT_DESCRIPTION;
   const shareImage = image || (await getDefaultShareImage());
-  const images = shareImage ? [{ url: shareImage, alt: title ?? SITE_NAME }] : undefined;
+  const images = shareImage ? [{ url: shareImage, alt: (image && title) || SITE_NAME }] : undefined;
 
   return {
     title: fullTitle,
     description: desc,
-    ...(canonical ? { alternates: { canonical: path } } : {}),
+    alternates: { canonical: path },
     openGraph: {
       type,
       url: path,
