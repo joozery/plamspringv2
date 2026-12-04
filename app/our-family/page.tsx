@@ -8,11 +8,15 @@ import FooterServer from "../components/FooterServer";
 import { connectDB } from "@/lib/mongodb";
 import { SiteSetting, OurFamilyImage } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Our Family | Palm Springs",
-  description: "Reviews and family stories from Palm Springs residents.",
-};
+export function generateMetadata() {
+  return buildPageMetadata({
+    title: "Our Family",
+    description: "Reviews and family stories from Palm Springs residents.",
+    path: "/our-family",
+  });
+}
 
 export default async function OurFamilyPage() {
   await connectDB();

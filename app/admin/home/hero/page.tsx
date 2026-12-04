@@ -6,7 +6,7 @@ import { ImageUploader } from "@/app/components/admin/ImageUploader"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Save, Trash2, GripVertical } from "lucide-react"
-import { revalidatePages } from "@/lib/revalidate"
+import { revalidatePages, REVALIDATE_PATHS } from "@/lib/revalidate"
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent,
 } from "@dnd-kit/core"
@@ -92,7 +92,7 @@ export default function AdminHeroPage() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify([{ key: "hero_images", value: images }, { key: "hero_images_mobile", value: mobileImages }]),
       })
-      await revalidatePages(["/"]);  setSaved(true); setTimeout(() => setSaved(false), 2000)
+      await revalidatePages([...REVALIDATE_PATHS.hero]);  setSaved(true); setTimeout(() => setSaved(false), 2000)
     } finally { setSaving(false) }
   }
 

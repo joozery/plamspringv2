@@ -5,13 +5,20 @@ import FooterServer from "../../components/FooterServer";
 import { connectDB } from "@/lib/mongodb";
 import { Post } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   await connectDB();
-  const post = await Post.findOne({ slug }).select("title excerpt").lean();
+  const post = await Post.findOne({ slug, is_published: true }).select("title excerpt cover_image_url").lean();
   if (!post) return {};
-  return { title: `${post.title} | Palm Springs`, description: post.excerpt };
+  return buildPageMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/blog/${slug}`,
+    image: post.cover_image_url,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({

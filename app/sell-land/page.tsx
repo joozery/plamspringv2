@@ -2,11 +2,15 @@ import Navbar from "../components/Navbar";
 import FooterServer from "../components/FooterServer";
 import LandInquiryForm from "./LandInquiryForm";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "ขายที่ดิน | Palm Springs",
-  description: "เสนอขายที่ดินกับ Palm Springs กรอกแบบฟอร์มเพื่อให้ทีมงานของเราติดต่อกลับ",
-};
+export function generateMetadata() {
+  return buildPageMetadata({
+    title: "ขายที่ดิน",
+    description: "เสนอขายที่ดินกับ Palm Springs กรอกแบบฟอร์มเพื่อให้ทีมงานของเราติดต่อกลับ",
+    path: "/sell-land",
+  });
+}
 
 export default function SellLandPage() {
   return (
