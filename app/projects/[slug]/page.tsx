@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
 import { ProjectPage } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 import Navbar from "../../components/Navbar";
 import FooterServer from "../../components/FooterServer";
 import ProjectHero from "../../components/ProjectHero";
@@ -66,12 +67,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   await connectDB();
-  const page = await ProjectPage.findOne({ slug }).select("name description").lean();
+  const page = await ProjectPage.findOne({ slug, is_published: true }).select("name description hero_image_url").lean();
   if (!page) return {};
-  return {
-    title: `${page.name} | Palm Springs`,
-    description: ((page.description ?? "") as string).replace(/\n/g, " "),
-  };
+  return buildPageMetadata({
+    title: page.name,
+    description: page.description as string | null,
+    path: `/projects/${slug}`,
+    image: page.hero_image_url,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {

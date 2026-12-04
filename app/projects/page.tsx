@@ -4,11 +4,15 @@ import Link from "next/link";
 import { connectDB } from "@/lib/mongodb";
 import { ProjectPage } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "โครงการของเรา | Palm Springs",
-  description: "รวมโครงการบ้านคุณภาพจาก Palm Springs เชียงใหม่",
-};
+export function generateMetadata() {
+  return buildPageMetadata({
+    title: "โครงการของเรา",
+    description: "รวมโครงการบ้านคุณภาพจาก Palm Springs เชียงใหม่",
+    path: "/projects",
+  });
+}
 
 export default async function ProjectsPage() {
   await connectDB();

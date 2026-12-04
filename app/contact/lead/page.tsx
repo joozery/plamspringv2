@@ -2,11 +2,15 @@ import Navbar from "../../components/Navbar";
 import HeroSection from "../../components/HeroSectionServer";
 import LeadForm from "../../components/LeadForm";
 import FooterServer from "../../components/FooterServer";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "ติดต่อเรา | Palm Springs",
-  description: "กรอกข้อมูลสอบถามและนัดชมโครงการ Palm Springs",
-};
+export function generateMetadata() {
+  return buildPageMetadata({
+    title: "ติดต่อเรา",
+    description: "กรอกข้อมูลสอบถามและนัดชมโครงการ Palm Springs",
+    path: "/contact/lead",
+  });
+}
 
 export default function LeadPage() {
   return (

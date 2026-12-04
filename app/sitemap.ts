@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { connectDB } from "@/lib/mongodb";
 import { ProjectPage, Post } from "@/lib/models";
-
-const SITE_URL = "https://palmspringscm.com";
+import { SITE_URL } from "@/lib/site";
 
 type Route = MetadataRoute.Sitemap[number];
 

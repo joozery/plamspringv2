@@ -8,6 +8,7 @@ import TransitionProvider from "./components/TransitionProvider";
 import { connectDB } from "@/lib/mongodb";
 import { SiteSetting } from "@/lib/models";
 import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, DEFAULT_DESCRIPTION } from "@/lib/seo";
 
 const GTM_ID = "GTM-NQBJT65K";
 const GA_ID = "G-KCQ9ZW5JLT";
@@ -19,10 +20,14 @@ const montserrat = Montserrat({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
+// No openGraph/twitter here on purpose: Next.js fills og:url and og:title
+// from the layout for any page that doesn't set its own, so /contact/success,
+// 404s and admin would be shared as the homepage. Public pages get the full
+// set (and a canonical) from their own buildPageMetadata() call.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Palm Springs",
-  description: "Palm Springs — เลือกปาล์มสปริงส์ เพื่อชีวิตที่ดีกว่า",
+  title: SITE_NAME,
+  description: DEFAULT_DESCRIPTION,
 };
 
 export default async function RootLayout({

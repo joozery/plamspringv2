@@ -7,11 +7,15 @@ import FooterServer from "../components/FooterServer";
 import { connectDB } from "@/lib/mongodb";
 import { Milestone, Award, Post, SiteSetting } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About Us | Palm Springs",
-  description: "Learn about Palm Springs – our history, vision, and mission.",
-};
+export function generateMetadata() {
+  return buildPageMetadata({
+    title: "About Us",
+    description: "Learn about Palm Springs – our history, vision, and mission.",
+    path: "/about",
+  });
+}
 
 export default async function AboutPage() {
   await connectDB();

@@ -11,6 +11,11 @@ import FooterServer from "./components/FooterServer";
 import { connectDB } from "@/lib/mongodb";
 import { SiteSetting, Project, ProjectPage, LifestyleSlide } from "@/lib/models";
 import { PageSchema } from "@/lib/page-schema";
+import { buildPageMetadata } from "@/lib/seo";
+
+export function generateMetadata() {
+  return buildPageMetadata({ path: "/" });
+}
 
 // Homepage pulls admin-editable content (projects, settings, lifestyle
 // slides) from MongoDB — must render per-request, not freeze at build time.

@@ -2,7 +2,7 @@
 // Curated, bilingual (Thai + English) constants for the llms.txt files.
 // Static-page descriptions are hand-written here; project/post entries are generated.
 
-export const SITE_URL = "https://palmspringscm.com";
+export { SITE_URL } from "@/lib/site";
 
 /** H1 line shared by both files. */
 export const SITE_NAME = "Palm Springs (พาล์ม สปริงส์)";
