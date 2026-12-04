@@ -23,7 +23,7 @@ const montserrat = Montserrat({
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
-    ...(await buildPageMetadata({ path: "/" })),
+    ...(await buildPageMetadata({ path: "/", canonical: false })),
   };
 }
 
